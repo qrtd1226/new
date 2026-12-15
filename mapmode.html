@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>new subject</title>
+        <link rel="stylesheet" href="mapmode.css">
+        <link
+            href="https://unpkg.com/maplibre-gl@6.16.0/dist/maplibre-gl.css"
+            rel="stylesheet"
+>
+    </head>
+    <body>
+         <div class="phone">
+            <div class="city-name"></div>
+            <div class="country-name"></div>
+            <div class="map-box">
+                <div id="map-view"></div>
+                <img class="map-icon" src="./icon/map.svg" alt="map">
+                <div class="earth">
+                    <div id="globe-view"></div>
+                    <img class="earth-icon" src="./icon/earth.svg" alt="earth">
+                </div> 
+                   <svg class="curved-arrow"
+     width="36"
+     height="27"
+     viewBox="0 0 36 27">
+
+    <!-- 곡선 -->
+    <path
+        d="M 3 20
+           C 10 23, 18 24, 23 19
+           C 27 15, 28 9, 26 4"
+        fill="none"
+        stroke="#000000"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+
+    <!-- 화살촉 -->
+    <g transform="rotate(-52 26 4)">
+        <path
+            d="M 26 4 L 19 6"
+            fill="none"
+            stroke="#000000"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+
+        <path
+            d="M 26 4 L 25 11"
+            fill="none"
+            stroke="#000000"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+    </g>
+
+</svg>
+            <div class="letter-box">
+                <img class="note-icon" src="./icon/note-pen.svg" alt="memo">
+                <img class="circle-plus-icon" src="./icon/circle-plus.svg" alt="plus">
+                <img class="letter-icon" src="./icon/mail.svg" alt="letter">
+            </div>
+            <div class="bottle-box">
+                <img class="note-icon" src="./icon/note-pen.svg" alt="memo">
+                <img class="circle-plus-icon" src="./icon/circle-plus.svg" alt="plus">
+                <img class="pen-icon" src="./icon/pen-tool.svg" alt="bottle in a message">
+            </div>
+            
+                <div class="expand-menu">
+                    <div class="expand-item">
+                        <img src="./icon/archive.svg" alt="기록함" img class="history-icon">
+                        <span>기록함</span>
+                    </div>
+
+                <div class="expand-item">
+                        <img src="./icon/footprints.svg" alt="나의 발자취">
+                        <span>나의 발자취</span>
+                    </div>
+
+                <div class="expand-item notification-menu-item">
+                        <img src="./icon/bell.svg" alt="알림">
+                        <span>알림</span>
+                    </div>
+
+                <div class="expand-item">
+                        <img src="./icon/user.svg" alt="계정">
+                        <span>계정</span>
+                    </div>
+                </div>
+
+            </div>
+         </div>
+
+        <script src="notification.js"></script>
+        <script src="mapmode.js"></script>
+        <script type="module" src="mapmode-map.js"></script>
+    </body>
+</html>

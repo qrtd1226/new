@@ -1,0 +1,43 @@
+/* 열람 전용 편지 */
+#read-content {
+    cursor: default;
+}
+
+/* 편지 닫기 버튼 */
+.close-letter {
+    border: none;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+/* 사진이 없으면 숨김 */
+.photo-box[hidden] {
+    display: none;
+}
+
+/* 열람 사진 영역 */
+.photo-track {
+    cursor: grab;
+}
+
+.photo-track:active {
+    cursor: grabbing;
+}
+
+/* 주소가 길어질 경우 */
+.address-box {
+    max-height: 44px;
+    overflow-y: auto;
+}
+
+/* 받는 사람과 보내는 사람 */
+.to-text,
+.from-text {
+    overflow-wrap: anywhere;
+}
+
+.from-text {
+    width: 117px;
+}

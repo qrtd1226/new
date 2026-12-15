@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Notification</title>
+
+    <link rel="stylesheet" href="notification.css">
+
+    <link rel="icon" href="data:,">
+
+</head>
+
+<body>
+
+    <div class="phone">
+
+        <!-- 뒤로가기 -->
+        <img
+            class="back-icon"
+            src="./icon/left.svg"
+            alt="뒤로가기"
+        >
+
+        <!-- 제목 -->
+        <h1 class="page-title">알림</h1>
+
+        <!-- 모두 읽기 -->
+        <button type="button" class="read-all-button">
+            모두 읽기
+        </button>
+
+        <!-- 읽지 않은 알림 개수 -->
+        <div class="unread-count"></div>
+
+        <!-- 알림 분류 -->
+        <div class="notification-tabs">
+
+            <div class="tab-indicator"></div>
+
+            <button type="button"
+                    class="notification-tab active"
+                    data-tab="all">
+                전체
+            </button>
+
+            <button type="button"
+                    class="notification-tab"
+                    data-tab="letter">
+                편지
+            </button>
+
+            <button type="button"
+                    class="notification-tab"
+                    data-tab="bottle">
+                물병
+            </button>
+
+            <button type="button"
+                    class="notification-tab"
+                    data-tab="memory">
+                추억
+            </button>
+
+        </div>
+
+        <!-- 알림 목록 -->
+        <div class="notification-list"></div>
+
+        <!-- 알림이 없는 경우 -->
+        <div class="notification-empty" hidden>
+
+            <img src="./icon/bell.svg" alt="">
+
+            <span>아직 알림이 없어요.</span>
+
+        </div>
+
+    </div>
+
+    <script src="notification.js"></script>
+
+</body>
+
+</html>

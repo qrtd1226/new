@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Read Letter</title>
+
+    <link rel="stylesheet" href="writeletter.css">
+    <link rel="stylesheet" href="readletter.css">
+</head>
+
+<body>
+
+    <div class="phone">
+
+        <h1 class="page-title">LETTER</h1>
+
+        <!-- 작성 날짜 -->
+        <div class="day-box"></div>
+
+        <!-- 공개 범위 -->
+        <div class="visibility-circle"></div>
+
+        <!-- 주소 -->
+        <div class="address-box">
+
+            <img
+                class="location-icon"
+                src="./icon/map-pin.svg"
+                alt="위치"
+            >
+
+            <span id="letter-address"></span>
+
+        </div>
+
+        <!-- 받는 사람 -->
+        <div class="to-text">
+            To.<span id="read-to"></span>
+        </div>
+
+        <!-- 편지 내용 -->
+        <textarea
+            class="letter-line"
+            id="read-content"
+            readonly
+        ></textarea>
+
+        <!-- 보내는 사람 -->
+        <div class="from-text">
+            From.<span id="read-from"></span>
+        </div>
+
+        <!-- 사진 영역 -->
+        <div class="photo-box" hidden>
+
+            <div class="photo-track"></div>
+
+            <div class="photo-dots"></div>
+
+        </div>
+
+        <!-- 편지 닫기 -->
+        <button
+            type="button"
+            class="seal-box close-letter"
+        >
+            CLOSE LETTER
+        </button>
+
+    </div>
+
+    <script type="module" src="readletter.js"></script>
+
+</body>
+</html>

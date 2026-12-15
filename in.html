@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>new subject</title>
+        <link rel="stylesheet" href="in.css">
+    </head>
+    <body>  
+        <div class="phone">
+            <img class="back-icon" src="./icon/left.svg" alt="back">
+            <div class="text-line1">
+                <span>To.</span>
+                <input type="text" id="to-name">
+            </div>
+            <div class="text-line2">
+                <span>From.</span>
+                <input type="text" id="from-name">
+            </div>
+            <div class="background-box"></div>
+            <div class="map-box" id="address-map"></div>
+            <div class="address-info">
+                <span class="address-title">선택한 주소</span>
+                <span class="selected-address">
+                    주소를 검색해주세요.
+                </span>
+                <input type="text" class="detail-address" placeholder="상세 주소 입력">
+                </div>
+                <div class="search-bar">
+                    <input type="text" class="address-search-input" 
+                    placeholder="주소 또는 장소 검색" autocomplete="off">
+                </div>
+                <div class="search-results"></div>
+
+                               <!-- 열람 기간 설정 -->
+            <!-- 편지 열람 기간 설정 -->
+                <div class="time-setting">
+
+                    <button
+                        type="button"
+                        class="time-setting-toggle"
+                        aria-expanded="false"
+                        aria-controls="unlock-days-panel"
+                    >
+                        <span class="time-setting-label">D-day</span>
+
+                        <span
+                            class="time-setting-value"
+                            id="unlock-days-summary"
+                        >
+                            기한 없음
+                        </span>
+
+                        <!-- 아래 / 위 화살표 -->
+                        <span class="time-setting-arrow">
+
+                            <svg class="arrow-down" viewBox="0 0 24 24">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+
+                            <svg class="arrow-up" viewBox="0 0 24 24">
+                                <path d="m6 15 6-6 6 6"/>
+                            </svg>
+
+                        </span>
+                    </button>
+
+
+                    <!-- 전체 유리 패널 -->
+                    <div
+                        class="unlock-days-panel"
+                        id="unlock-days-panel"
+                    >
+
+                        <div class="unlock-days-header">
+
+                            <span>열람까지</span>
+
+                            <strong id="unlock-days-number">
+                                기한 없음
+                            </strong>
+
+                        </div>
+
+
+                        <!-- 휠 피커 -->
+                        <div class="wheel-picker">
+
+                            <div
+                                class="wheel-center-highlight"
+                            ></div>
+
+                            <div
+                                class="wheel-list"
+                                id="unlock-days-wheel"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- 실제 저장되는 선택 일수 -->
+                        <input
+                            type="hidden"
+                            id="unlock-days-input"
+                            value="0"
+                        >
+
+                    </div>
+
+                </div>
+
+            <div class="share-text">
+                <div class="share-public">
+                <span class="share-title">Share all</span>
+                <span class="share-subtitle">모두에게 공유하도록 설정</span>
+            </div>
+
+            <div class="only-private">
+                <span class="only-title">Only me</span>
+                <span class="only-subtitle">나만 볼 수 있도록 설정</span>
+            </div>
+        </div>
+
+        <button class="share-toggle" type="button" role="switch" aria-checked="false" aria-label="공유 범위 설정">
+            <span class="share-toggle-knob"></span>
+        </button>
+
+         <div class="continue-box">continue</div>
+
+        <svg div class="search-icon"
+        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+                </div>
+      </div>
+      <script src="in.js"></script>
+      <script type="module" src="in-map.js"></script>
+    </body>
+</html>

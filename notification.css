@@ -1,0 +1,396 @@
+
+.phone {
+
+    width: 402px;
+    height: 874px;
+
+    background-color: #f5f5f5;
+
+    position: relative;
+
+    border-radius: 29px;
+    margin: auto;
+
+    overflow: hidden;
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+/* 뒤로가기 */
+
+.back-icon {
+
+    position: absolute;
+
+    width: 24px;
+    height: 24px;
+
+    left: 30px;
+    top: 75px;
+
+    cursor: pointer;
+
+}
+
+
+/* 페이지 제목 */
+
+.page-title {
+
+    position: absolute;
+
+    top: 112px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 26px;
+    font-weight: 800;
+
+    margin: 0;
+
+}
+
+
+/* 모두 읽기 */
+
+.read-all-button {
+
+    position: absolute;
+
+    top: 75px;
+    right: 30px;
+
+    padding: 6px 12px;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: #ffffff;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+}
+
+.read-all-button:disabled {
+
+    opacity: 0.4;
+    cursor: default;
+
+}
+
+
+/* 읽지 않은 알림 */
+
+.unread-count {
+
+    position: absolute;
+
+    top: 160px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 12px;
+    color: #888888;
+
+    white-space: nowrap;
+
+}
+
+
+/* 상단 알림 분류 메뉴 */
+
+.notification-tabs {
+
+    position: absolute;
+
+    top: 205px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 350px;
+    height: 45px;
+
+    display: flex;
+
+    background-color: #e7e7e7;
+
+    border-radius: 32px;
+
+    overflow: hidden;
+
+}
+
+
+/* 선택 영역 */
+
+.tab-indicator {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 25%;
+    height: 100%;
+
+    background-color: #ffffff;
+
+    border-radius: 32px;
+
+    transition: transform 0.3s ease;
+
+}
+
+
+/* 메뉴 버튼 */
+
+.notification-tab {
+
+    position: relative;
+
+    flex: 1;
+
+    z-index: 1;
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 13px;
+    color: #777777;
+
+    cursor: pointer;
+
+}
+
+.notification-tab.active {
+
+    color: #000000;
+    font-weight: 700;
+
+}
+
+
+/* 알림 목록 */
+
+.notification-list {
+
+    position: absolute;
+
+    top: 280px;
+    bottom: 30px;
+
+    left: 25px;
+    right: 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+
+}
+
+.notification-list::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+
+/* 알림 카드 */
+
+.notification-card {
+
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    min-height: 100px;
+
+    box-sizing: border-box;
+
+    padding: 18px 28px 18px 16px;
+
+    gap: 14px;
+
+    border: none;
+    border-radius: 24px;
+
+    background-color: #ffffff;
+
+    text-align: left;
+
+    cursor: pointer;
+
+}
+
+.notification-card:active {
+
+    background-color: #eeeeee;
+
+}
+
+
+/* 알림 카드 아이콘 */
+
+.notification-card-icon {
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: #f3f3f3;
+
+}
+
+.notification-card-icon img {
+
+    width: 23px;
+    height: 23px;
+
+    object-fit: contain;
+
+}
+
+
+/* 알림 내용 */
+
+.notification-info {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.notification-title {
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    color: #222222;
+
+}
+
+.notification-description {
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #777777;
+
+    margin-top: 4px;
+
+}
+
+.notification-time {
+
+    font-size: 11px;
+
+    color: #999999;
+
+    margin-top: 8px;
+
+}
+
+
+/* 읽지 않은 알림 빨간색 점 */
+
+.notification-dot {
+
+    position: absolute;
+
+    top: 20px;
+    right: 15px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background-color: #ef4444;
+
+}
+
+
+/* 읽은 알림 */
+
+.notification-card.is-read
+.notification-title {
+
+    font-weight: 400;
+
+}
+
+.notification-card.is-read
+.notification-dot {
+
+    display: none;
+
+}
+
+
+/* 알림이 없는 상태 */
+
+.notification-empty {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    color: #aaaaaa;
+
+    font-size: 14px;
+
+    white-space: nowrap;
+
+}
+
+.notification-empty img {
+
+    width: 40px;
+    height: 40px;
+
+    opacity: 0.3;
+
+}
+
+.notification-empty[hidden] {
+
+    display: none;
+
+}
