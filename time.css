@@ -1,0 +1,129 @@
+.appname {
+    position: absolute;
+
+    top: 80px;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 42px;
+    font-weight: 600;
+}
+
+.phone{
+    width : 402px;
+    height : 874px;
+
+    background-color : #f5f5f5;
+    
+    position: relative;
+
+    border-radius : 29px;
+    
+    margin : auto;  
+
+    overflow : hidden;  
+}
+
+.home-box { 
+    width : 280px;
+    height : 280px;
+
+    background-color: #c8824f;
+
+    opacity : 0.8;
+
+    border-radius : 58px;
+
+    position : absolute;
+
+    left : 60px;
+    top : 210px;
+}
+
+.login-box1 {
+    width : 166px;
+    height : 56px;
+
+    background-color: #706b67;
+
+    opacity : 1;
+
+    border-radius : 28px;
+
+    position : absolute;
+
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    color : #000000;
+
+    left : 60px;
+    top : 330px;
+}
+
+.login-box2 {
+    width : 244px;
+    height : 44px;
+
+    background-color: #ffffff;
+    border: 1px solid #000000;
+
+    opacity : 1;
+
+    border-radius : 28px;
+
+    position : absolute;
+
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    color : #000000;
+
+    left : 20px;
+    top : 420px;
+}
+
+.login-box3 {
+    width : 244px;
+    height : 44px;
+
+    background-color: #402c2c;
+
+    opacity : 1;
+
+    border-radius : 28px;
+
+    position : absolute;
+
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    color : #ffffff;
+
+    left : 20px;
+    top : 480px;
+}
+
+.login-box4 {
+    width : 244px;
+    height : 44px;
+
+    background-color: #5be772;
+
+    opacity : 1;
+
+    border-radius : 28px;
+
+    position : absolute;
+
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    color : #000000;
+
+    left : 20px;
+    top : 540px;
+}

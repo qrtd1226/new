@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>new subject</title>
+        <link rel="stylesheet" href="sea.css">
+        
+    </head>
+    <body>  
+        <div class="phone">
+            <div class="search-bar">
+                    <input type="text" class="address-search-input" placeholder="주소 또는 장소 검색" 
+                    autocomplete="off"> 
+                </div>
+                <div class="search-results"></div>
+            <img class="back-icon" src="./icon/left.svg" alt="back">
+            <!--테스트
+            <div class="text-line1">
+                <span>To.</span>
+                <input type="text" id="to-name">
+            </div>  
+            <div class="text-line2">
+                <span>From.</span>
+                <input type="text" id="from-name">
+            </div>-->   
+            <div class="background-box">
+            <div class="map-box" id="address-map"></div>
+            <div class="address-info">
+                <span class="address-title">선택한 주소</span>
+                <span class="selected-address">
+                    주소를 검색해주세요.
+                </span>
+                <input type="text" class="detail-address" placeholder="상세 주소 입력">
+                </div>
+            </div>
+
+            <div class="share-text">
+                <div class="share-public">
+                <span class="share-title">Share all</span>
+                <span class="share-subtitle">모두에게 공유하도록 설정</span>
+            </div>
+
+            <div class="only-private">
+                <span class="only-title">Only me</span>
+                <span class="only-subtitle">나만 볼 수 있도록 설정</span>
+            </div>
+        </div>
+
+        <button class="share-toggle" type="button" role="switch" aria-checked="false" aria-label="공유 범위 설정">
+            <span class="share-toggle-knob"></span>
+        </button>
+
+         <div class="continue-box">continue</div>
+        
+        <svg div class="search-icon"
+        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </svg>
+        
+      </div>
+      <script src="sea.js"></script>
+      <script type="module" src="sea-map.js"></script>
+    </body>
+</html>
