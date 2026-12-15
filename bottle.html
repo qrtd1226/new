@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>new subject</title>
+        <link rel="stylesheet" href="bottle.css">
+    </head>
+    <body>  
+        <div class="phone">
+            <img class="back-icon" src="./icon/left.svg" alt="back">
+            <h1 class="page-title">MESSAGE IN A BOTTLE</h1>
+            <div class="day-box"></div>
+            <div class="address-box">
+            <img class="location-icon" src="./icon/map-pin.svg" alt="위치">
+            <span id="letter-address"></span>
+            </div>
+            <div class="visibility-circle"></div>
+
+            <!-- 사진넣기 -->
+            <div class="photo-box">
+            <input type="file" id="photo-upload" accept="image/*,.heic,.heif" multiple hidden>
+            <div class="photo-track"></div>
+            <button type="button" class="photo-placeholder">
+                            + 사진 추가
+            </button>
+
+            <button type="button" class="photo-add-button" aria-label="사진 추가">
+                            +
+            </button>
+            <div class = "photo-dots" aria-hidden="true"></div>
+            </div>
+
+
+            <div class="seal-box">SEAL LETTER</div>
+            
+            <!-- 삭제 
+            <div class="to-text">
+                To.<span id="to-to"></span>
+            </div> -->
+
+            <textarea class="letter-line"
+                      maxlength="500"
+                      placeholder="">
+            </textarea>
+            
+            <!-- 삭제
+            <div class="from-text">
+                From.<span id="from-from"></span>
+            </div>-->
+
+        </div>
+    <script src="bottle.js"></script>
+    </body>
+</html>

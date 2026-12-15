@@ -1,0 +1,583 @@
+.phone {
+    width: 402px;
+    height: 874px;
+
+    background-color: #f5f5f5;
+
+    position: relative;
+
+    border-radius: 29px;
+
+    margin: auto;
+
+    overflow: hidden;
+}
+
+.back-icon {
+    position: absolute;
+
+    left: 40px;
+    top: 135px;
+
+    width: 24px;
+    height: 24px;
+
+    cursor: pointer;
+}
+
+.edit-button {
+    position: absolute;
+
+    right: 40px;
+    top: 135px;
+
+    height: 24px;
+
+    padding: 0;
+
+    background-color: transparent;
+    border: none;
+
+    font-size: 16px;
+    font-weight: 500;
+    color: #333333;
+
+    cursor: pointer;
+}
+
+
+/* 편지 카드와 선택 버튼을 묶는 영역 */
+
+.history-card-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    flex-shrink: 0;
+}
+
+
+.history-select-button {
+    position: absolute;
+
+    left: 17px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    border: 1.5px solid #aaaaaa;
+    border-radius: 50%;
+
+    background-color: #ffffff;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    z-index: 3;
+}
+
+
+/* 선택 버튼 체크 아이콘 */
+
+.history-select-button svg {
+    width: 15px;
+    height: 15px;
+
+    stroke: #ffffff;
+
+    visibility: hidden;
+}
+
+
+/* 편집 모드에서 선택 버튼 표시 */
+
+.phone.edit-mode .history-select-button {
+    display: flex;
+}
+
+
+/* 편집 모드에서 카드 내부 여백 조정 */
+
+.phone.edit-mode .history-card {
+    padding-left: 65px;
+    padding-right: 20px;
+
+    gap: 16px;
+}
+
+
+/* 편집 모드에서 오른쪽 화살표 숨기기 */
+
+.phone.edit-mode .history-arrow {
+    display: none;
+}
+
+
+/* 선택된 원형 버튼 */
+
+.history-card-wrapper.selected .history-select-button {
+    background-color: #527c4e;
+
+    border-color: #527c4e;
+}
+
+
+/* 선택된 버튼의 체크 아이콘 표시 */
+
+.history-card-wrapper.selected .history-select-button svg {
+    visibility: visible;
+}
+
+
+/* 선택된 편지 카드 */
+
+.history-card-wrapper.selected .history-card {
+    background-color: #e9eee6;
+}
+
+
+/* 하단 다중 선택 메뉴 */
+
+.selection-toolbar {
+    position: absolute;
+
+    left: 50%;
+    bottom: 20px;
+
+    transform: translateX(-50%);
+
+    width: 350px;
+    min-height: 60px;
+
+    box-sizing: border-box;
+
+    padding: 10px 14px;
+
+    background-color: #ffffff;
+
+    border-radius: 24px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    display: none;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    z-index: 20;
+}
+
+
+/* 편집 모드에서 하단 메뉴 표시 */
+
+.phone.edit-mode .selection-toolbar {
+    display: flex;
+}
+
+
+/* 선택된 항목 개수 */
+
+.selected-count {
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* 전체 선택 및 전체 해제 버튼 */
+
+.select-all-button {
+    border: none;
+
+    background-color: transparent;
+
+    color: #527c4e;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+
+/* 선택 항목 일괄 삭제 버튼 */
+
+.bulk-delete-button {
+    border: none;
+
+    border-radius: 20px;
+
+    padding: 10px 13px;
+
+    background-color: #d73333;
+    color: #ffffff;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+
+/* 선택된 항목이 없을 때 삭제 버튼 비활성화 */
+
+.bulk-delete-button:disabled {
+    background-color: #cccccc;
+
+    cursor: default;
+}
+
+
+/* 편집 모드에서 하단 메뉴와 목록 겹침 방지 */
+
+.phone.edit-mode .history-list {
+    bottom: 100px;
+}
+
+
+/* 삭제 확인창 배경 */
+
+.delete-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(3px);
+
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    z-index: 100;
+}
+
+
+.delete-overlay[hidden] {
+    display: none;
+}
+
+
+/* 삭제 확인창 */
+
+.delete-modal {
+    width: 100%;
+
+    padding: 25px;
+
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+
+    border-radius: 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    text-align: center;
+}
+
+.delete-title {
+    font-size: 20px;
+    font-weight: 600;
+
+    color: #222222;
+}
+
+
+/* 삭제 안내 문구 */
+
+.delete-description {
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: #777777;
+}
+
+
+/* 삭제할 항목 이름 및 개수 */
+
+.delete-item-name {
+    font-size: 16px;
+    font-weight: 500;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+.delete-actions {
+    display: flex;
+
+    gap: 12px;
+}
+
+
+.delete-actions button {
+    flex: 1;
+
+    height: 42px;
+
+    border: none;
+    border-radius: 24px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+
+.delete-cancel {
+    background-color: #eeeeee;
+    color: #333333;
+}
+
+
+.delete-confirm {
+    background-color: #d73333;
+    color: #ffffff;
+}
+
+
+.delete-confirm:disabled,
+.delete-cancel:disabled {
+    opacity: 0.5;
+
+    cursor: default;
+}
+
+.select-bar {
+    width: 350px;
+    height: 60px;
+
+    position: absolute;
+
+    left: 50%;
+    top: 225px;
+
+    transform: translateX(-50%);
+
+    background-color: #d9d9d9;
+
+    border-radius: 32px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 5px;
+
+    box-sizing: border-box;
+}
+
+
+/* 움직이는 흰색 선택 영역 */
+
+.select-indicator {
+    position: absolute;
+
+    left: 5px;
+    top: 5px;
+    bottom: 5px;
+
+    width: calc((100% - 10px) / 3);
+
+    background-color: #ffffff;
+
+    border-radius: 32px;
+
+    transition: transform 0.35s
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* 메뉴 글씨 */
+
+.select-item {
+    position: relative;
+
+    flex: 1;
+
+    height: 100%;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    font-size: 20px;
+
+    color: #000000;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    z-index: 1;
+}
+
+
+/* 편지 목록 전체 영역 */
+
+.history-list {
+    position: absolute;
+
+    left: 50%;
+    top: 358px;
+    bottom: 30px;
+
+    transform: translateX(-50%);
+
+    width: 350px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+}
+
+
+.history-list::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* 개별 편지 카드 */
+
+.history-card {
+    width: 100%;
+    min-height: 110px;
+
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+
+    border: none;
+
+    border-radius: 32px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 20px 28px;
+
+    gap: 26px;
+
+    flex-shrink: 0;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                background-color 0.2s ease;
+}
+
+
+.history-card:active {
+    transform: scale(0.97);
+}
+
+
+/* 보내기 및 받기 아이콘 */
+
+.history-icon {
+    width: 30px;
+    height: 30px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+}
+
+
+/* 제목 및 설명 영역 */
+
+.history-info {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* 편지 제목 */
+
+.history-title {
+    font-size: 22px;
+    font-weight: 500;
+
+    color: #000000;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* 지역 및 날짜 */
+
+.history-subtitle {
+    font-size: 18px;
+
+    color: #888888;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* 오른쪽 화살표 */
+
+.history-arrow {
+    width: 12px;
+    height: 12px;
+
+    border-top: 3px solid #555555;
+    border-right: 3px solid #555555;
+
+    transform: rotate(45deg);
+
+    flex-shrink: 0;
+
+    margin-right: 8px;
+}

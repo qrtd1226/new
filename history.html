@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>History</title>
+
+    <link rel="stylesheet" href="history.css">
+</head>
+
+<body>
+
+    <div class="phone">
+        <img
+            class="back-icon"
+            src="./icon/left.svg"
+            alt="back">
+
+        <button type="button" class="edit-button">
+            편집
+        </button>
+
+        <div class="select-bar">
+
+            <div class="select-indicator"></div>
+
+            <button
+                type="button"
+                class="select-item active"
+                data-tab="sent"
+            >
+                보낸 편지
+            </button>
+
+            <button
+                type="button"
+                class="select-item"
+                data-tab="received"
+            >
+                받은 편지
+            </button>
+
+            <button
+                type="button"
+                class="select-item"
+                data-tab="memo"
+            >
+                메모장
+            </button>
+
+        </div>
+
+        <div class="history-list"></div>
+
+        <!-- 다중 선택 삭제 메뉴 -->
+        <div class="selection-toolbar">
+
+        <span class="selected-count">
+            0개 선택됨
+        </span>
+
+        <button type="button" class="select-all-button">
+            전체 선택
+        </button>
+
+        <button type="button" class="bulk-delete-button" disabled>
+            선택 항목 삭제
+        </button>
+
+</div>
+
+        <!-- 삭제 -->
+    <div class="delete-overlay" hidden>
+
+    <div class="delete-modal">
+
+        <div class="delete-title"></div>
+
+        <div class="delete-description"></div>
+
+        <div class="delete-item-name"></div>
+
+        <div class="delete-actions">
+
+            <button type="button" class="delete-cancel">
+                취소
+            </button>
+
+            <button type="button" class="delete-confirm">
+                삭제
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+    <script type="module" src="history.js"></script>
+
+</body>
+
+</html>
